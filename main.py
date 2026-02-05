@@ -26,7 +26,7 @@
 # Discord
 # - DISCORD_WEBHOOK_URL_DAILY
 # - DISCORD_WEBHOOK_URL_CHANGES
-#
+
 # Resend
 # - RESEND_API_KEY
 # - RESEND_FROM
@@ -66,10 +66,12 @@ RESEND_FROM = os.getenv("RESEND_FROM", "").strip()
 RESEND_TO_DAILY = os.getenv("RESEND_TO_DAILY", "").strip()
 RESEND_TO_CHANGES = os.getenv("RESEND_TO_CHANGES", "").strip()
 
-DYN_FEED_POST_URL = os.getenv(
-    "DYN_FEED_POST_URL",
-    "https://tcgdugdhwtbyeygdqdob.supabase.co/functions/v1/feed",
-).strip()
+DYN_FEED_POST_URL = (
+    os.getenv("FEED_PUSH_TARGET", "").strip()
+    or os.getenv("DYN_FEED_POST_URL", "").strip()
+    or "https://tcgdugdhwtbyeygdqdob.supabase.co/functions/v1/feed_dc_changes"
+)
+
 DYN_FEED_API_KEY = os.getenv("DYN_FEED_API_KEY", "").strip()
 DYN_FEED_DRY_RUN = os.getenv("DYN_FEED_DRY_RUN", "0").strip() == "1"
 
